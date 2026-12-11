@@ -12,7 +12,7 @@
 
     <meta
         name="description"
-        content="Portfolio d’Antsanirina Jessy Andrianandraina, finissante en génie informatique à l’UQAC."
+        content="Portfolio d’Antsanirina Jessy Andrianandraina : UniHoraires, projet de fin d’études en génie informatique, développement Web et mobile et algorithmique."
     >
 
     <style>
@@ -264,6 +264,75 @@
             box-shadow: 0 18px 40px rgba(23, 32, 51, 0.11);
         }
 
+        .project-featured {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            gap: 28px;
+            border-top: 4px solid var(--teal);
+        }
+
+        .project-featured h3 {
+            font-size: 28px;
+        }
+
+        .project-details {
+            min-width: 0;
+        }
+
+        .project-technologies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .project-technologies li {
+            padding: 3px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--teal-dark);
+            font-size: 14px;
+        }
+
+        .project .project-contribution {
+            flex-grow: 0;
+            margin-top: 18px;
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .project-preview {
+            align-self: center;
+            min-width: 0;
+            margin: 0;
+        }
+
+        .project-preview img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .project-preview figcaption {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .project-link:focus-visible,
+        .header-link:focus-visible,
+        .contact-item:focus-visible,
+        .close-modal:focus-visible {
+            outline: 3px solid var(--teal);
+            outline-offset: 4px;
+        }
+
         .project-tag {
             display: inline-block;
             align-self: flex-start;
@@ -442,6 +511,11 @@
             .projects-grid {
                 grid-template-columns: 1fr;
             }
+
+            .project-featured {
+                grid-template-columns: 1fr;
+                padding: 24px;
+            }
         }
     </style>
 </head>
@@ -517,13 +591,13 @@
             </p>
 
             <div class="current-projects">
-                <strong>En ce moment :</strong> je conçois un site Web pour une entreprise
-                d’esthétique automobile afin de présenter ses services et de faciliter
-                les demandes de réservation. Je travaille également sur une plateforme
-                de vente en ligne. Ces projets personnels me permettent d’appliquer mes
-                apprentissages dans des contextes réels, d’échanger directement avec les
-                futurs utilisateurs et de prendre en charge les différentes étapes de
-                conception.
+                <strong>Mon projet de fin d’études : UniHoraires.</strong>
+                Une application de génération d’horaires sous contraintes, développée
+                en équipe avec React, FastAPI et PostgreSQL. J’y ai contribué à la
+                modélisation des données, aux migrations, au solveur ALNS Python/C++
+                et au chiffrement TLS. Ce projet réunit ce qui me motive : comprendre
+                un besoin complexe, structurer les données et construire une solution
+                utilisable.
             </div>
 
         </div>
@@ -536,6 +610,82 @@
         </div>
 
         <div class="projects-grid">
+
+            <article class="project project-featured" id="unihoraires">
+                <div class="project-details">
+                    <span class="project-tag">Projet de fin d’études · 2026</span>
+                    <h3>UniHoraires</h3>
+                    <p>
+                        Générer des horaires en tenant compte des cours, des enseignants,
+                        des étudiants et des locaux. L’application permet d’importer les
+                        données, de configurer les contraintes, de suivre les calculs
+                        et de comparer les solutions obtenues.
+                    </p>
+                    <ul class="project-technologies" aria-label="Technologies UniHoraires">
+                        <li>React</li><li>FastAPI</li><li>PostgreSQL</li>
+                        <li>Python / C++</li><li>ALNS</li>
+                    </ul>
+                    <p class="project-contribution">
+                        <strong>Ma contribution :</strong> modèles SQLAlchemy et migrations,
+                        modules Session et Room, solveur ALNS hybride et configuration TLS.
+                        Projet réalisé en équipe à l’UQAC.
+                    </p>
+                    <a class="project-link"
+                       href="https://github.com/jessyandraina/projets-academiques/tree/main/projet-pfe-unihoraires"
+                       target="_blank" rel="noopener noreferrer">
+                        Découvrir le PFE et son code
+                    </a>
+                </div>
+                <figure class="project-preview">
+                    <a href="assets/unihoraires-generations.png" target="_blank" rel="noopener noreferrer"
+                       aria-label="Agrandir la capture de l’interface UniHoraires">
+                        <img src="assets/unihoraires-generations.png" width="1280" height="900"
+                             alt="Interface UniHoraires : choix du solveur et paramètres de génération d’un horaire"
+                             loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Interface du PFE avec des données fictives de démonstration.</figcaption>
+                </figure>
+            </article>
+
+            <article class="project">
+                <span class="project-tag">Web et mobile · 2026</span>
+                <h3>AstroDaily</h3>
+                <p>
+                    Client React Native connecté à une API Flask et MongoDB :
+                    authentification, historique, commentaires et interface bilingue.
+                    Un même service utilisé sur le Web et sur mobile.
+                </p>
+                <ul class="project-technologies" aria-label="Technologies AstroDaily">
+                    <li>TypeScript</li><li>React Native</li><li>Expo</li><li>API REST</li>
+                </ul>
+                <p class="project-contribution">
+                    <strong>Ma contribution :</strong> client mobile, navigation,
+                    traductions et intégration de l’API du projet d’équipe.
+                </p>
+                <a class="project-link"
+                   href="https://github.com/jessyandraina/projets-academiques/tree/main/projet-web-mobile-astrodaily"
+                   target="_blank" rel="noopener noreferrer">Consulter AstroDaily</a>
+            </article>
+
+            <article class="project">
+                <span class="project-tag">Intelligence artificielle · 2025</span>
+                <h3>Joueur artificiel ±123D</h3>
+                <p>
+                    Agent Java pour un jeu à deux joueurs, avec minimax, élagage
+                    alpha-bêta, approfondissement itératif et prise en compte des
+                    coups aléatoires dans un budget de réflexion limité.
+                </p>
+                <ul class="project-technologies" aria-label="Technologies du joueur artificiel">
+                    <li>Java</li><li>Minimax</li><li>Alpha-bêta</li>
+                </ul>
+                <p class="project-contribution">
+                    <strong>Ma contribution :</strong> algorithme du joueur artificiel,
+                    intégré au moteur fourni dans le cadre du cours.
+                </p>
+                <a class="project-link"
+                   href="https://github.com/jessyandraina/projets-academiques/tree/main/projet-ia-joueur-minimax"
+                   target="_blank" rel="noopener noreferrer">Consulter le joueur artificiel</a>
+            </article>
 
             <article class="project">
 
@@ -575,7 +725,7 @@
 
                 <a
                     class="project-link"
-                    href="https://github.com/jessyandraina/projets-academiques/tree/main/projet-r%C3%A9seaux-rdo"
+                    href="https://github.com/jessyandraina/projets-academiques/tree/main/projet-reseaux-rdo"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
@@ -599,7 +749,7 @@
 
                 <a
                     class="project-link"
-                    href="https://github.com/jessyandraina/projets-academiques/tree/main/projet-architecture-comparateur-h%C3%B4tels"
+                    href="https://github.com/jessyandraina/projets-academiques/tree/main/projet-architecture-comparateur-hotels"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
